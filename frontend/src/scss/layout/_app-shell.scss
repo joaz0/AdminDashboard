@@ -1,0 +1,60 @@
+// ============================================
+// App Shell — Container principal e content area
+// ============================================
+
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.app-container {
+    display: flex;
+    min-height: 100vh;
+    transition: all var(--transition-slow);
+}
+
+// ── Main Area ──
+.main-area {
+    flex: 1;
+    margin-left: var(--sidebar-width);
+    transition: margin-left var(--transition-slow);
+    @include flex-column;
+    min-height: 100vh;
+
+    .sidebar-collapsed & {
+        margin-left: var(--sidebar-collapsed);
+    }
+}
+
+// ── Main Content ──
+.main-content {
+    flex: 1;
+    padding: 1.75rem $spacing-xl $spacing-xl;
+    background: var(--bg-primary);
+    background-image: var(--gradient-mesh);
+    animation: fadeInUp 0.4s var(--ease-out-expo);
+}
+
+// ── Mobile Overlay ──
+.mobile-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.5);
+    backdrop-filter: blur(4px);
+    z-index: $z-mobile-overlay;
+    animation: overlayFadeIn 0.2s ease;
+}
+
+// ── Responsive ──
+@include respond-to('xl') {
+    .main-area {
+        margin-left: 0 !important;
+    }
+
+    .main-content {
+        padding: 1.25rem $spacing-md;
+    }
+
+    .mobile-open .mobile-overlay {
+        display: block;
+    }
+}

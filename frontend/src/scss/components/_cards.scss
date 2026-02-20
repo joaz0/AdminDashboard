@@ -1,0 +1,24 @@
+// ============================================
+// Cards — Card components
+// ============================================
+
+@use '../abstracts/mixins' as *;
+
+.card {
+    @include surface-card;
+    padding: 1.5rem;
+    transition: all var(--transition);
+    position: relative;
+
+    &:hover {
+        box-shadow: var(--shadow-md);
+    }
+}
+
+.card-glass {
+    @include glass-effect;
+}
+
+.card-gradient-border {
+    @include gradient-border(var(--gradient-card-border));
+}

@@ -1,0 +1,35 @@
+// ============================================
+// Avatars — Avatar component
+// ============================================
+
+@use '../abstracts/mixins' as *;
+@use '../abstracts/variables' as *;
+
+.avatar {
+    @include flex-center;
+    display: inline-flex;
+    border-radius: var(--radius-full);
+    font-weight: $font-weight-bold;
+    font-size: $font-size-sm;
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    flex-shrink: 0;
+}
+
+.avatar-sm {
+    width: 32px;
+    height: 32px;
+    font-size: 0.6875rem;
+}
+
+.avatar-md {
+    width: 40px;
+    height: 40px;
+}
+
+.avatar-lg {
+    width: 48px;
+    height: 48px;
+    font-size: $font-size-md;
+}

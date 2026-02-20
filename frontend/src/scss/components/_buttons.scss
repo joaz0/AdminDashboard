@@ -1,0 +1,120 @@
+// ============================================
+// Buttons — Todos os estilos de botões
+// ============================================
+
+@use '../abstracts/mixins' as *;
+@use '../abstracts/variables' as *;
+
+.btn {
+    @include flex-center;
+    display: inline-flex;
+    gap: $spacing-sm;
+    padding: 0.625rem 1.25rem;
+    font-size: $font-size-base;
+    font-weight: $font-weight-semibold;
+    font-family: inherit;
+    border: none;
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    transition: all var(--transition);
+    position: relative;
+    overflow: hidden;
+    white-space: nowrap;
+    letter-spacing: 0.01em;
+
+    .material-symbols-rounded {
+        font-size: $font-size-lg;
+    }
+}
+
+// ── Variantes ──
+
+.btn-primary {
+    background: var(--gradient-primary);
+    color: white;
+    box-shadow: var(--shadow), 0 4px 12px rgba(99, 102, 241, 0.25);
+
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-lg), 0 8px 20px rgba(99, 102, 241, 0.3);
+    }
+
+    &:active {
+        transform: translateY(0);
+        box-shadow: var(--shadow-sm);
+    }
+}
+
+.btn-secondary {
+    background: var(--surface);
+    color: var(--gray-700);
+    border: 1.5px solid var(--gray-200);
+
+    &:hover {
+        background: var(--gray-100);
+        border-color: var(--gray-300);
+        transform: translateY(-1px);
+    }
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    color: white;
+    box-shadow: var(--shadow), 0 4px 12px rgba(239, 68, 68, 0.25);
+
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-lg), 0 8px 20px rgba(239, 68, 68, 0.3);
+    }
+}
+
+.btn-ghost {
+    background: transparent;
+    color: var(--gray-500);
+    padding: $spacing-sm;
+    border-radius: var(--radius);
+
+    &:hover {
+        background: var(--gray-100);
+        color: var(--dark);
+    }
+}
+
+// ── Icon-only Button ──
+
+.btn-icon-only {
+    @include flex-center;
+    display: inline-flex;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border-radius: var(--radius);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: var(--gray-400);
+    transition: all var(--transition);
+
+    &:hover {
+        background: var(--gray-100);
+        color: var(--gray-700);
+    }
+
+    &.danger:hover {
+        background: var(--danger-light);
+        color: var(--danger);
+    }
+
+    .material-symbols-rounded {
+        font-size: 1.2rem;
+    }
+}
+
+// ── Responsive ──
+
+@include respond-to('md') {
+    .btn {
+        padding: 0.55rem 1rem;
+        font-size: $font-size-sm;
+    }
+}

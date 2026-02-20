@@ -1,0 +1,64 @@
+// ============================================
+// Users — Estilos específicos da página Users
+// ============================================
+// Estilos compartilhados (filter-bar, badges, empty-state) estão em components/
+
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.users-page {
+    @include page-container;
+}
+
+// ── User Cell (table) ──
+.user-cell {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+}
+
+.user-cell-info {
+    @include flex-column;
+    min-width: 0;
+}
+
+.user-cell-name {
+    font-weight: $font-weight-semibold;
+    font-size: $font-size-base;
+    color: var(--dark);
+}
+
+.user-cell-id {
+    font-size: $font-size-xs;
+    color: var(--gray-400);
+    font-family: $font-family-mono;
+}
+
+.email-text {
+    color: var(--gray-500);
+    font-size: $font-size-base;
+}
+
+// ── Responsive ──
+@include respond-to('md') {
+    .users-page {
+        .page-header {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: $spacing-md;
+        }
+
+        .filter-bar {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .search-wrapper {
+            max-width: none;
+        }
+
+        .filter-chips {
+            overflow-x: auto;
+        }
+    }
+}

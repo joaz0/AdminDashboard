@@ -1,0 +1,66 @@
+// ============================================
+// Badges — Status badges e role badges
+// ============================================
+
+@use '../abstracts/variables' as *;
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.3rem 0.75rem;
+    border-radius: var(--radius-full);
+    font-size: $font-size-xs;
+    font-weight: $font-weight-semibold;
+    letter-spacing: 0.02em;
+
+    .material-symbols-rounded {
+        font-size: $font-size-base;
+    }
+
+    &.active {
+        background: var(--success-light);
+        color: var(--success);
+    }
+
+    &.inactive {
+        background: var(--danger-light);
+        color: var(--danger);
+    }
+
+    &.info {
+        background: rgba(14, 165, 233, 0.1);
+        color: var(--secondary);
+    }
+}
+
+// ── Role Badge (Users page) ──
+.role-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.3rem 0.75rem;
+    border-radius: var(--radius-full);
+    font-size: $font-size-xs;
+    font-weight: $font-weight-semibold;
+    text-transform: capitalize;
+
+    .material-symbols-rounded {
+        font-size: 0.9rem;
+    }
+
+    &.admin {
+        background: rgba(99, 102, 241, 0.1);
+        color: var(--primary);
+    }
+
+    &.manager {
+        background: rgba(14, 165, 233, 0.1);
+        color: var(--secondary);
+    }
+
+    &.user {
+        background: rgba(100, 116, 139, 0.08);
+        color: var(--gray-500);
+    }
+}

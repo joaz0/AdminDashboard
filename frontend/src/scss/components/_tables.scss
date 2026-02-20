@@ -1,0 +1,54 @@
+// ============================================
+// Tables — Table styles
+// ============================================
+
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.table-container {
+    overflow-x: auto;
+    @include surface-card;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+
+    th,
+    td {
+        padding: 0.875rem 1.25rem;
+        text-align: left;
+        font-size: $font-size-base;
+    }
+
+    th {
+        font-weight: $font-weight-semibold;
+        font-size: $font-size-xs;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--gray-500);
+        background: var(--gray-100);
+        border-bottom: 1px solid var(--gray-200);
+        position: sticky;
+        top: 0;
+        z-index: $z-table-header;
+    }
+
+    td {
+        border-bottom: 1px solid var(--gray-100);
+        color: var(--gray-700);
+        vertical-align: middle;
+    }
+
+    tbody tr {
+        transition: all var(--transition-fast);
+
+        &:hover {
+            background: linear-gradient(90deg, rgba(99, 102, 241, 0.03), rgba(168, 85, 247, 0.02));
+        }
+
+        &:last-child td {
+            border-bottom: none;
+        }
+    }
+}

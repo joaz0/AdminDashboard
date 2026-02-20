@@ -1,0 +1,179 @@
+// ============================================
+// Header — Barra superior fixa
+// ============================================
+
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.top-header {
+    height: var(--header-height);
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 $spacing-xl;
+    position: sticky;
+    top: 0;
+    z-index: $z-header;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: $spacing-md;
+}
+
+// ── Mobile Toggle ──
+.mobile-toggle {
+    display: none;
+    width: 40px;
+    height: 40px;
+    border: none;
+    background: transparent;
+    color: var(--gray-700);
+    cursor: pointer;
+    border-radius: var(--radius);
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transition);
+
+    &:hover {
+        background: var(--gray-100);
+    }
+}
+
+// ── Search ──
+.header-search {
+    position: relative;
+    width: 280px;
+}
+
+.search-icon {
+    @include absolute-center-y;
+    left: 0.75rem;
+    font-size: 1.2rem;
+    color: var(--gray-400);
+}
+
+.search-input {
+    width: 100%;
+    padding: 0.55rem $spacing-md 0.55rem 2.5rem;
+    border: 1.5px solid var(--gray-200);
+    border-radius: var(--radius-full);
+    font-size: $font-size-sm;
+    font-family: inherit;
+    color: var(--dark);
+    background: var(--gray-100);
+    outline: none;
+    transition: all var(--transition);
+
+    &::placeholder {
+        color: var(--gray-400);
+    }
+
+    &:focus {
+        background: var(--surface);
+        border-color: var(--primary-light);
+        @include focus-ring;
+        width: 340px;
+    }
+}
+
+// ── Header Right ──
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: $spacing-xs;
+}
+
+.header-icon-btn {
+    @include flex-center;
+    width: 40px;
+    height: 40px;
+    border: none;
+    background: transparent;
+    color: var(--gray-500);
+    cursor: pointer;
+    border-radius: var(--radius);
+    transition: all var(--transition);
+    position: relative;
+
+    &:hover {
+        background: var(--gray-100);
+        color: var(--dark);
+    }
+
+    .material-symbols-rounded {
+        font-size: 1.3rem;
+    }
+}
+
+.notification-dot {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 8px;
+    height: 8px;
+    border-radius: var(--radius-full);
+    background: var(--danger);
+    border: 2px solid white;
+}
+
+.header-divider {
+    width: 1px;
+    height: 28px;
+    background: var(--gray-200);
+    margin: 0 $spacing-sm;
+}
+
+.header-profile {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.35rem 0.75rem 0.35rem 0.35rem;
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    transition: background var(--transition);
+
+    &:hover {
+        background: var(--gray-100);
+    }
+}
+
+.header-profile-name {
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+    color: var(--gray-700);
+}
+
+// ── Responsive ──
+@include respond-to('xl') {
+    .mobile-toggle {
+        display: flex;
+    }
+
+    .top-header {
+        padding: 0 $spacing-md;
+    }
+
+    .header-search {
+        width: 160px;
+    }
+
+    .search-input:focus {
+        width: 200px;
+    }
+
+    .header-profile-name {
+        display: none;
+    }
+}
+
+@include respond-to('sm') {
+    .header-search {
+        display: none;
+    }
+}

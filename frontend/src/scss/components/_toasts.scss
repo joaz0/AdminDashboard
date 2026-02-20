@@ -1,0 +1,31 @@
+// ============================================
+// Toasts — ngx-toastr customization
+// ============================================
+
+.toast-container {
+    font-family: 'Inter', sans-serif !important;
+}
+
+.toast-success {
+    background: linear-gradient(135deg, #22c55e, #16a34a) !important;
+    border-radius: var(--radius-lg) !important;
+    box-shadow: var(--shadow-lg) !important;
+}
+
+.toast-error {
+    background: linear-gradient(135deg, #ef4444, #dc2626) !important;
+    border-radius: var(--radius-lg) !important;
+    box-shadow: var(--shadow-lg) !important;
+}
+
+.toast-warning {
+    background: linear-gradient(135deg, #f59e0b, #d97706) !important;
+    border-radius: var(--radius-lg) !important;
+    box-shadow: var(--shadow-lg) !important;
+}
+
+.toast-info {
+    background: linear-gradient(135deg, #0ea5e9, #0284c7) !important;
+    border-radius: var(--radius-lg) !important;
+    box-shadow: var(--shadow-lg) !important;
+}

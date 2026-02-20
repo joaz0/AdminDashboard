@@ -1,0 +1,116 @@
+// ============================================
+// Modal — Modal overlay e dialog
+// ============================================
+// Consolidado de: products.component (modal) + global (confirm dialog)
+
+@use '../abstracts/mixins' as *;
+@use '../abstracts/variables' as *;
+
+// ── Modal Overlay (compartilhado) ──
+.modal-overlay,
+.confirm-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(4px);
+    @include flex-center;
+    animation: overlayFadeIn 0.2s ease;
+}
+
+.modal-overlay {
+    z-index: $z-modal;
+    padding: $spacing-md;
+}
+
+.confirm-overlay {
+    z-index: $z-confirm;
+}
+
+// ── Modal Dialog ──
+.modal {
+    background: var(--surface);
+    border-radius: var(--radius-2xl);
+    width: 100%;
+    max-width: 520px;
+    max-height: 90vh;
+    overflow-y: auto;
+    animation: modalSlideIn 0.35s var(--ease-out-expo);
+    box-shadow: var(--shadow-xl);
+}
+
+.modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: $spacing-lg $spacing-lg 0;
+}
+
+.modal-title-area {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+}
+
+.modal-icon {
+    @include icon-wrap(44px);
+}
+
+.modal-header h2 {
+    font-size: $font-size-lg;
+    margin-bottom: 0;
+}
+
+.modal-body {
+    padding: $spacing-lg;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    padding-top: $spacing-sm;
+}
+
+// ── Confirm Dialog ──
+.confirm-dialog {
+    background: var(--surface);
+    border-radius: var(--radius-xl);
+    padding: $spacing-xl;
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+    animation: modalSlideIn 0.3s var(--ease-out-expo);
+    box-shadow: var(--shadow-xl);
+
+    h3 {
+        margin-bottom: $spacing-sm;
+    }
+
+    p {
+        margin-bottom: $spacing-lg;
+    }
+}
+
+.confirm-icon {
+    @include flex-center;
+    width: 56px;
+    height: 56px;
+    border-radius: var(--radius-full);
+    background: var(--danger-light);
+    margin: 0 auto $spacing-md;
+
+    .material-symbols-rounded {
+        font-size: $font-size-3xl;
+        color: var(--danger);
+    }
+}
+
+.confirm-actions {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: center;
+
+    .btn {
+        min-width: 120px;
+    }
+}

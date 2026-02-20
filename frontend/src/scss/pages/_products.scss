@@ -1,0 +1,122 @@
+// ============================================
+// Products — Estilos específicos da página Products
+// ============================================
+// Estilos compartilhados (filter-bar, empty-state, modal) estão em components/
+
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.products-page {
+    @include page-container;
+}
+
+// ── Table Cell: Product ID ──
+.td-id {
+    font-family: $font-family-mono;
+    font-size: $font-size-sm;
+    color: var(--gray-400);
+    font-weight: $font-weight-medium;
+}
+
+// ── Table Cell: Product Name ──
+.product-name-cell {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.product-avatar {
+    @include icon-wrap(36px);
+    border-radius: var(--radius);
+
+    .material-symbols-rounded {
+        font-size: 1.1rem;
+        color: white;
+    }
+}
+
+.product-name-wrap {
+    @include flex-column;
+    min-width: 0;
+}
+
+.product-name {
+    font-weight: $font-weight-semibold;
+    color: var(--dark);
+    font-size: $font-size-base;
+}
+
+.product-desc {
+    font-size: $font-size-xs;
+    color: var(--gray-400);
+    @include truncate;
+}
+
+// ── Category Chip ──
+.category-chip {
+    display: inline-block;
+    padding: $spacing-xs 0.625rem;
+    background: var(--gray-100);
+    border-radius: var(--radius-full);
+    font-size: $font-size-xs;
+    font-weight: $font-weight-medium;
+    color: var(--gray-700);
+}
+
+// ── Price ──
+.price-value {
+    font-weight: $font-weight-bold;
+    color: var(--dark);
+    font-family: $font-family-heading;
+}
+
+// ── Stock ──
+.stock-value {
+    display: inline-flex;
+    align-items: center;
+    gap: $spacing-xs;
+    font-weight: $font-weight-semibold;
+
+    &.low-stock {
+        color: var(--warning);
+    }
+}
+
+.stock-warn {
+    font-size: 0.9rem;
+}
+
+// ── Loading Skeleton Rows ──
+.loading-rows {
+    padding: 1.25rem;
+}
+
+.skeleton-row {
+    display: flex;
+    gap: $spacing-xl;
+    align-items: center;
+    padding: $spacing-md 0;
+    border-bottom: 1px solid var(--gray-100);
+
+    &:last-child {
+        border-bottom: none;
+    }
+}
+
+// ── Responsive ──
+@include respond-to('sm') {
+    .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: $spacing-md;
+    }
+
+    .filter-bar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .search-wrapper {
+        max-width: none;
+    }
+}

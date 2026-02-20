@@ -1,0 +1,43 @@
+// ============================================
+// Admin Dashboard — Main Entry Point
+// ============================================
+// Arquitetura 7-1 Pattern
+// Ordem de import: abstracts → base → components → layout → pages → utilities
+
+// 1. Abstracts — Design tokens e ferramentas (não geram CSS output)
+// @use 'abstracts/functions';  // Disponibilizados via @use nos módulos
+// @use 'abstracts/variables';  // que precisam deles
+// @use 'abstracts/mixins';
+
+// 2. Base — Reset, tipografia, CSS custom properties e animações
+@use 'base/root';
+@use 'base/reset';
+@use 'base/typography';
+@use 'base/animations';
+
+// 3. Components — Elementos de UI reutilizáveis
+@use 'components/icons';
+@use 'components/buttons';
+@use 'components/cards';
+@use 'components/forms';
+@use 'components/tables';
+@use 'components/badges';
+@use 'components/avatars';
+@use 'components/skeleton';
+@use 'components/modal';
+@use 'components/empty-state';
+@use 'components/filter-bar';
+@use 'components/toasts';
+
+// 4. Layout — Estrutura do app shell
+@use 'layout/app-shell';
+@use 'layout/sidebar';
+@use 'layout/header';
+
+// 5. Pages — Estilos específicos de cada página
+@use 'pages/dashboard';
+@use 'pages/products';
+@use 'pages/users';
+
+// 6. Utilities — Classes utilitárias (last para alta especificidade)
+@use 'utilities/utilities';

@@ -1,0 +1,125 @@
+// ============================================
+// Mixins — Padrões reutilizáveis
+// ============================================
+
+@use 'variables' as *;
+
+// ── Responsive Breakpoints ──
+// Uso: @include respond-to('md') { ... }
+// Gera max-width media query (desktop-first, compatível com o design atual)
+@mixin respond-to($bp) {
+    @if not map-has-key($breakpoints, $bp) {
+        @error "Breakpoint '#{$bp}' não encontrado. Use: sm, md, lg, xl, 2xl, 3xl.";
+    }
+
+    @media (max-width: map-get($breakpoints, $bp)) {
+        @content;
+    }
+}
+
+// ── Flexbox Center ──
+// Shorthand para o padrão mais comum do projeto
+@mixin flex-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+// ── Flex Column ──
+@mixin flex-column {
+    display: flex;
+    flex-direction: column;
+}
+
+// ── Icon Wrapper ──
+// Padrão repetido ~8x: container quadrado com ícone centralizado
+// @param {Number} $size - Tamanho do container
+@mixin icon-wrap($size) {
+    @include flex-center;
+    width: $size;
+    height: $size;
+    border-radius: var(--radius-lg);
+    flex-shrink: 0;
+}
+
+// ── Glassmorphism ──
+@mixin glass-effect($bg: var(--glass-bg), $border: var(--glass-border)) {
+    background: $bg;
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    border: 1px solid $border;
+}
+
+// ── Focus Ring ──
+// Estado focado acessível e consistente (WCAG AA)
+@mixin focus-ring($color: var(--primary-glow)) {
+    outline: none;
+    box-shadow: 0 0 0 3px $color;
+}
+
+// ── Transition ──
+// Transição padronizada usando os tokens do design system
+@mixin transition($property: all, $speed: var(--transition)) {
+    transition: $property $speed;
+}
+
+// ── Text Truncate ──
+// Overflow com ellipsis
+@mixin truncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+// ── Surface Card ──
+// Padrão repetido para cards/sections com background branco
+@mixin surface-card {
+    background: var(--surface);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+// ── Gradient Border ──
+// Técnica de border gradient via mask
+@mixin gradient-border($gradient, $width: 1.5px) {
+    position: relative;
+    border: none;
+
+    &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        padding: $width;
+        background: $gradient;
+        mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+        -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+        mask-composite: exclude;
+        -webkit-mask-composite: xor;
+        pointer-events: none;
+    }
+}
+
+// ── Page Layout ──
+// Container padrão para páginas
+@mixin page-container {
+    max-width: $content-max-width;
+}
+
+// ── Page Header ──
+// Padrão repetido em Products e Users
+@mixin page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: $spacing-lg;
+}
+
+// ── Absolut Center ──
+// Posição absoluta centralizada verticalmente
+@mixin absolute-center-y {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+}

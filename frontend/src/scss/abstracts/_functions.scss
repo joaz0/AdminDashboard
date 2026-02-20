@@ -1,0 +1,21 @@
+// ============================================
+// Functions — Utilitários de cálculo
+// ============================================
+
+/// Converte px para rem usando base 16px
+/// @param {Number} $px - Valor em pixels
+/// @return {Number} Valor em rem
+@function rem($px) {
+    @return calc($px / 16) * 1rem;
+}
+
+/// Acessa valor da escala de espaçamento
+/// @param {String} $key - Chave do mapa (xs, sm, md, lg, xl, 2xl, 3xl)
+/// @return {Number} Valor do espaçamento
+@function spacing($key) {
+    @if not map-has-key($spacings, $key) {
+        @error "Spacing key '#{$key}' não encontrada. Use: xs, sm, md, lg, xl, 2xl, 3xl.";
+    }
+
+    @return map-get($spacings, $key);
+}

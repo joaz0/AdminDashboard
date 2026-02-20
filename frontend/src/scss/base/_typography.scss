@@ -1,0 +1,52 @@
+// ============================================
+// Typography — Tipografia base
+// ============================================
+
+@use '../abstracts/variables' as *;
+
+// ── Headings ──
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: $font-family-heading;
+    font-weight: $font-weight-bold;
+    line-height: $line-height-tight;
+    color: var(--dark);
+    letter-spacing: -0.02em;
+}
+
+h1 {
+    font-size: $font-size-4xl;
+}
+
+h2 {
+    font-size: $font-size-2xl;
+}
+
+h3 {
+    font-size: $font-size-xl;
+}
+
+h4 {
+    font-size: $font-size-lg;
+}
+
+// ── Body Text ──
+p {
+    color: var(--gray-500);
+    line-height: $line-height-relaxed;
+}
+
+// ── Links ──
+a {
+    color: var(--primary);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+
+    &:hover {
+        color: var(--primary-dark);
+    }
+}

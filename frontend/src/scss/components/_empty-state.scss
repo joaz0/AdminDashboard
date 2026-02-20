@@ -1,0 +1,37 @@
+// ============================================
+// Empty State — Padrão para estados vazios
+// ============================================
+// Consolidado de: products.component + users.component
+
+@use '../abstracts/mixins' as *;
+@use '../abstracts/variables' as *;
+
+.empty-state {
+    text-align: center;
+    padding: $spacing-3xl $spacing-xl;
+
+    h3 {
+        margin-bottom: $spacing-sm;
+    }
+
+    p {
+        margin-bottom: $spacing-lg;
+        max-width: 300px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
+.empty-icon-wrap {
+    @include flex-center;
+    width: 80px;
+    height: 80px;
+    border-radius: var(--radius-full);
+    background: var(--gray-100);
+    margin: 0 auto 1.25rem;
+
+    .material-symbols-rounded {
+        font-size: 2.5rem;
+        color: var(--gray-300);
+    }
+}
