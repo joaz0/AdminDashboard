@@ -1,19 +1,72 @@
 # Dependencies
 node_modules/
-dist/
+.pnp
+.pnp.js
 
-# Environment
+# Build outputs
+dist/
+dist-ssr/
+build/
+out-tsc/
+*.tsbuildinfo
+
+# Angular
+.angular/
+.cache/
+
+# Environment files (sensitive)
+.env
 .env.local
-*.log
+.env.*.local
+.env.production
+.env.development
+.env.test
 
 # IDE
 .idea/
 .vscode/
 *.swp
+*.swo
+*~
 
 # OS
 .DS_Store
 Thumbs.db
 
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Test coverage
+coverage/
+.nyc_output/
+
 # Docker
-pgdata/
+.docker/
+docker-compose.override.yml
+
+# Turbo
+.turbo/
+
+# Vercel/Netlify
+.vercel
+.netlify
+
+# Package lock files (optional - some prefer to commit)
+# package-lock.json
+# yarn.lock
+# pnpm-lock.yaml
+
+# TypeScript
+*.tsbuildinfo
+
+# Prisma
+prisma/migrations/
+
+# Misc
+*.pem
+.htaccess

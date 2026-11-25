@@ -1,6 +1,9 @@
 import { Request, Response, NextFunction } from 'express';
+import bcrypt from 'bcrypt';
 import prisma from '../lib/prisma';
 import { CreateUserInput, UpdateUserInput } from '../schemas/userSchema';
+
+const SALT_ROUNDS = 10;
 
 /**
  * Lista todos os usuários (sem senha)
@@ -70,9 +73,14 @@ export const createUser = async (req: Request, res: Response, next: NextFunction
             return res.status(400).json({ success: false, message: 'Email já está em uso' });
         }
 
-        // TODO: Hash da senha antes de salvar (bcrypt)
+        // Hash da senha antes de salvar
+        const hashedPassword = await bcrypt.hash(data.password, SALT_ROUNDS);
+
         const user = await prisma.user.create({
-            data,
+            data: {
+                ...data,
+                password: hashedPassword,
+            },
             select: {
                 id: true,
                 name: true,

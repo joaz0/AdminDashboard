@@ -40,6 +40,7 @@ admin-dashboard/
 │   │   ├── middlewares/    # Error handler
 │   │   ├── lib/            # Prisma client
 │   │   └── server.ts       # Entry point Express
+│   ├── .dockerignore
 │   ├── Dockerfile
 │   └── package.json
 ├── frontend/               # SPA (Angular 18 Standalone)
@@ -51,13 +52,16 @@ admin-dashboard/
 │   │   │   ├── app.component.ts
 │   │   │   ├── app.config.ts
 │   │   │   └── app.routes.ts
-│   │   ├── styles.scss     # Design system global
+│   │   ├── scss/           # Design system (7-1 pattern)
+│   │   ├── favicon.svg
 │   │   └── index.html
+│   ├── .dockerignore
 │   ├── Dockerfile
 │   ├── nginx.conf
 │   └── package.json
 ├── docker-compose.yml      # Orquestração (DB + API + Frontend)
-├── .env                    # Variáveis de ambiente (Docker)
+├── .env.example            # Template de variáveis de ambiente
+├── package.json            # Scripts raiz (concurrently, docker, etc.)
 └── README.md
 ```
 
@@ -71,6 +75,7 @@ admin-dashboard/
 | **Express** | Framework HTTP |
 | **Prisma** | ORM type-safe com migrations |
 | **Zod** | Validação de schemas |
+| **bcrypt** | Hash seguro de senhas |
 | **PostgreSQL** | Banco de dados relacional |
 | **TypeScript** | Tipagem estática |
 
@@ -108,20 +113,28 @@ git clone <repo-url>
 cd admin-dashboard
 ```
 
-### 2. Backend
+### 2. Instale todas as dependências (opcional - uso do script raiz)
+
+```bash
+# Instala dependências do root, backend e frontend
+npm run install:all
+```
+
+### 3. Backend
 
 ```bash
 cd backend
 
-# Instale dependências
+# Instale dependências (se não usou install:all)
 npm install
 
-# Configure o banco (edite .env se necessário)
-# DATABASE_URL="postgresql://postgres:postgres@127.0.0.1:5432/admindashboarddb?schema=public"
+# Configure o banco (copie .env.example para .env e edite)
+cp .env.example .env
+# Edite .env com suas credenciais do PostgreSQL local
 
 # Gere o Prisma Client e sincronize o schema
-npx prisma generate
-npx prisma db push
+npm run prisma:generate
+npm run prisma:push
 
 # Inicie em modo desenvolvimento
 npm run dev
@@ -129,12 +142,12 @@ npm run dev
 
 > O servidor inicia em `http://localhost:3000`
 
-### 3. Frontend
+### 4. Frontend
 
 ```bash
 cd frontend
 
-# Instale dependências
+# Instale dependências (se não usou install:all)
 npm install
 
 # Inicie o dev server com proxy para a API
@@ -142,6 +155,13 @@ npm start
 ```
 
 > O app abre em `http://localhost:4200`
+
+### Alternativa: Tudo junto (recomendado)
+
+```bash
+# Na raiz do projeto - inicia backend e frontend simultaneamente
+npm run dev
+```
 
 ---
 
@@ -162,14 +182,16 @@ docker compose up --build -d
 
 ### Variáveis de Ambiente (`.env`)
 
+> Copie `.env.example` para `.env` e preencha com seus valores.
+
 ```env
 # Banco de Dados
-POSTGRES_USER=SuperUser
-POSTGRES_PASSWORD=admin123
-POSTGRES_DB=admindashboardDB
+POSTGRES_USER=your_db_user
+POSTGRES_PASSWORD=your_secure_password
+POSTGRES_DB=your_db_name
 
 # Prisma (dentro do Docker, "db" é o hostname do serviço)
-DATABASE_URL="postgresql://SuperUser:admin123@db:5432/admindashboardDB?schema=public"
+DATABASE_URL="postgresql://your_db_user:your_secure_password@db:5432/your_db_name?schema=public"
 
 # API
 PORT=3000
@@ -263,6 +285,19 @@ O frontend utiliza um design system customizado com:
 ---
 
 ## 📜 Scripts Disponíveis
+
+### Raiz (Projeto Completo)
+
+| Script | Comando | Descrição |
+|--------|---------|-----------|
+| `dev` | `npm run dev` | Inicia backend e frontend juntos (concurrently) |
+| `dev:backend` | `npm run dev:backend` | Apenas backend em modo dev |
+| `dev:frontend` | `npm run dev:frontend` | Apenas frontend em modo dev |
+| `build` | `npm run build` | Build completo (backend + frontend) |
+| `install:all` | `npm run install:all` | Instala dependências de todos os projetos |
+| `docker:build` | `npm run docker:build` | Build das imagens Docker |
+| `docker:up` | `npm run docker:up` | Sobe containers Docker |
+| `docker:down` | `npm run docker:down` | Para containers Docker |
 
 ### Backend
 
