@@ -1,0 +1,59 @@
+services:
+  # ============================================
+  # FRONTEND - Angular Static Site
+  # ============================================
+  - type: web
+    name: admin-dashboard-frontend
+    runtime: static
+    buildCommand: cd frontend && npm install && npm run build:render
+    staticPublishPath: ./frontend/dist/admin-dashboard/browser
+    envVars:
+      - key: API_URL
+        value: https://admin-dashboard-api.onrender.com/api
+      - key: NODE_VERSION
+        value: 20
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    headers:
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+
+  # ============================================
+  # BACKEND - Node.js Web Service
+  # ============================================
+  - type: web
+    name: admin-dashboard-api
+    runtime: node
+    buildCommand: cd backend && npm install && npx prisma generate && npm run build
+    startCommand: cd backend && npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: DATABASE_URL
+        fromDatabase:
+          name: admin-dashboard-db
+          property: connectionString
+      - key: NODE_VERSION
+        value: 20
+
+# ============================================
+# DATABASE - PostgreSQL (Managed)
+# ============================================
+databases:
+  - name: admin-dashboard-db
+    databaseName: admindashboard
+    user: admin_user
+    plan: free
+    # Opcional: para produção, use plan: starter ou superior
