@@ -5,25 +5,33 @@ import {
     createUser,
     updateUser,
     deleteUser,
+    login,
 } from '../controllers/userController';
 import { validateRequest } from '../middlewares/validateRequest';
-import { createUserSchema, updateUserSchema } from '../schemas/userSchema';
+import { authMiddleware, requireRole } from '../middlewares/auth';
+import { createUserSchema, updateUserSchema, loginSchema } from '../schemas/userSchema';
 
 const router = Router();
 
-// GET /api/users - Lista todos
-router.get('/', getAllUsers);
+// POST /api/users/login - Login (público)
+router.post('/login', validateRequest(loginSchema), login);
 
-// GET /api/users/:id - Busca por ID
+// Todas as rotas abaixo requerem autenticação
+router.use(authMiddleware);
+
+// GET /api/users - Lista todos (admin, manager)
+router.get('/', requireRole('admin', 'manager'), getAllUsers);
+
+// GET /api/users/:id - Busca por ID (próprio usuário ou admin/manager)
 router.get('/:id', getUserById);
 
-// POST /api/users - Cria novo (com validação Zod)
-router.post('/', validateRequest(createUserSchema), createUser);
+// POST /api/users - Cria novo (apenas admin)
+router.post('/', requireRole('admin'), validateRequest(createUserSchema), createUser);
 
-// PUT /api/users/:id - Atualiza (com validação Zod)
+// PUT /api/users/:id - Atualiza (próprio usuário ou admin)
 router.put('/:id', validateRequest(updateUserSchema), updateUser);
 
-// DELETE /api/users/:id - Remove
-router.delete('/:id', deleteUser);
+// DELETE /api/users/:id - Remove (apenas admin)
+router.delete('/:id', requireRole('admin'), deleteUser);
 
 export default router;

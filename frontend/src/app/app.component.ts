@@ -1,6 +1,8 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
+import { RouterOutlet, RouterLink, RouterLinkActive, Router } from '@angular/router';
+import { AuthService, User } from './services/auth.service';
+import { ToastService } from './services/toast.service';
 
 @Component({
   selector: 'app-root',
@@ -54,13 +56,13 @@ import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
         <!-- Sidebar footer user profile -->
         <div class="sidebar-footer">
           <div class="sidebar-user">
-            <div class="avatar avatar-md" style="background: var(--gradient-primary);">AD</div>
+            <div class="avatar avatar-md" [style.background]="getAvatarGradient()">{{ getInitials() }}</div>
             @if (!sidebarCollapsed) {
               <div class="user-info">
-                <span class="user-name">Admin Master</span>
-                <span class="user-role">Administrador</span>
+                <span class="user-name">{{ currentUser?.name || 'Admin' }}</span>
+                <span class="user-role">{{ getRoleLabel(currentUser?.role) }}</span>
               </div>
-              <button class="btn-ghost sidebar-logout" title="Sair">
+              <button class="btn-ghost sidebar-logout" title="Sair" (click)="logout()">
                 <span class="material-symbols-rounded">logout</span>
               </button>
             }
@@ -91,8 +93,8 @@ import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
             </button>
             <div class="header-divider"></div>
             <div class="header-profile">
-              <div class="avatar avatar-sm" style="background: var(--gradient-primary);">AD</div>
-              <span class="header-profile-name">Admin</span>
+              <div class="avatar avatar-sm" [style.background]="getAvatarGradient()">{{ getInitials() }}</div>
+              <span class="header-profile-name">{{ currentUser?.name || 'Admin' }}</span>
             </div>
           </div>
         </header>
@@ -111,7 +113,55 @@ export class AppComponent {
   sidebarCollapsed = false;
   mobileOpen = false;
 
+  private authService = inject(AuthService);
+  private toast = inject(ToastService);
+  private router = inject(Router);
+
+  currentUser: User | null = null;
+
+  ngOnInit(): void {
+    this.authService.currentUser$.subscribe((user) => {
+      this.currentUser = user;
+    });
+  }
+
   toggleSidebar(): void {
     this.sidebarCollapsed = !this.sidebarCollapsed;
+  }
+
+  logout(): void {
+    this.authService.logout();
+    this.toast.info('Você saiu do sistema', 'Logout');
+    this.router.navigate(['/login']);
+  }
+
+  getInitials(): string {
+    if (!this.currentUser?.name) return 'AD';
+    return this.currentUser.name
+      .split(' ')
+      .map((n) => n[0])
+      .join('')
+      .slice(0, 2)
+      .toUpperCase();
+  }
+
+  getAvatarGradient(): string {
+    const gradients = [
+      'var(--gradient-primary)',
+      'var(--gradient-secondary)',
+      'var(--gradient-accent)',
+      'var(--gradient-success)',
+    ];
+    const index = this.currentUser?.id || 0;
+    return gradients[index % gradients.length];
+  }
+
+  getRoleLabel(role?: string): string {
+    const labels: Record<string, string> = {
+      admin: 'Administrador',
+      manager: 'Gerente',
+      user: 'Usuário',
+    };
+    return labels[role || ''] || role || 'Usuário';
   }
 }

@@ -2,6 +2,7 @@ import { inject } from '@angular/core';
 import { HttpInterceptorFn, HttpErrorResponse } from '@angular/common/http';
 import { catchError, throwError } from 'rxjs';
 import { ToastService } from '../services/toast.service';
+import { AuthService } from '../services/auth.service';
 
 /**
  * Interface para erros de validação do Zod
@@ -22,20 +23,31 @@ interface ApiErrorResponse {
 }
 
 /**
+ * Endpoints que não devem mostrar toast de erro (tratados localmente)
+ */
+const SILENT_ENDPOINTS = ['/users/login'];
+
+/**
  * Interceptor funcional para capturar erros HTTP globalmente
- * Identifica erros de validação (Zod) e erros de conexão
+ * Identifica erros de validação (Zod), autenticação, conexão, etc.
  */
 export const errorInterceptor: HttpInterceptorFn = (req, next) => {
     const toast = inject(ToastService);
+    const authService = inject(AuthService);
+
+    // Verifica se deve silenciar erros para este endpoint
+    const isSilent = SILENT_ENDPOINTS.some((ep) => req.url.includes(ep));
 
     return next(req).pipe(
         catchError((error: HttpErrorResponse) => {
             // Erro de conexão (servidor offline)
             if (error.status === 0) {
-                toast.error(
-                    'Não foi possível conectar ao servidor. Verifique sua conexão.',
-                    'Servidor Offline'
-                );
+                if (!isSilent) {
+                    toast.error(
+                        'Não foi possível conectar ao servidor. Verifique sua conexão.',
+                        'Servidor Offline'
+                    );
+                }
                 return throwError(() => error);
             }
 
@@ -44,44 +56,57 @@ export const errorInterceptor: HttpInterceptorFn = (req, next) => {
                 const apiError = error.error as ApiErrorResponse;
 
                 if (apiError.errors && Array.isArray(apiError.errors)) {
-                    // Formata os erros de validação
-                    toast.validationErrors(apiError.errors);
-                } else {
+                    if (!isSilent) {
+                        toast.validationErrors(apiError.errors);
+                    }
+                } else if (!isSilent) {
                     toast.error(apiError.message || 'Dados inválidos');
                 }
                 return throwError(() => error);
             }
 
-            // Erro de autenticação
+            // Erro de autenticação (401) - token expirado ou inválido
             if (error.status === 401) {
-                toast.error('Sessão expirada. Faça login novamente.', 'Não Autorizado');
+                // Faz logout automático e redireciona para login
+                authService.logout();
+                if (!isSilent) {
+                    toast.warning('Sua sessão expirou. Faça login novamente.', 'Sessão Expirada');
+                }
                 return throwError(() => error);
             }
 
-            // Erro de permissão
+            // Erro de permissão (403)
             if (error.status === 403) {
-                toast.error('Você não tem permissão para esta ação.', 'Acesso Negado');
+                if (!isSilent) {
+                    toast.error('Você não tem permissão para esta ação.', 'Acesso Negado');
+                }
                 return throwError(() => error);
             }
 
-            // Recurso não encontrado
+            // Recurso não encontrado (404)
             if (error.status === 404) {
-                toast.error('O recurso solicitado não foi encontrado.', 'Não Encontrado');
+                if (!isSilent) {
+                    toast.error('O recurso solicitado não foi encontrado.', 'Não Encontrado');
+                }
                 return throwError(() => error);
             }
 
-            // Erro interno do servidor
+            // Erro interno do servidor (5xx)
             if (error.status >= 500) {
-                toast.error(
-                    'Ocorreu um erro no servidor. Tente novamente mais tarde.',
-                    'Erro do Servidor'
-                );
+                if (!isSilent) {
+                    toast.error(
+                        'Ocorreu um erro no servidor. Tente novamente mais tarde.',
+                        'Erro do Servidor'
+                    );
+                }
                 return throwError(() => error);
             }
 
             // Outros erros
             const apiError = error.error as ApiErrorResponse;
-            toast.error(apiError?.message || 'Ocorreu um erro inesperado.');
+            if (!isSilent) {
+                toast.error(apiError?.message || 'Ocorreu um erro inesperado.');
+            }
 
             return throwError(() => error);
         })

@@ -38,6 +38,7 @@
 @use 'pages/dashboard';
 @use 'pages/products';
 @use 'pages/users';
+@use 'pages/login';
 
 // 6. Utilities — Classes utilitárias (last para alta especificidade)
 @use 'utilities/utilities';
