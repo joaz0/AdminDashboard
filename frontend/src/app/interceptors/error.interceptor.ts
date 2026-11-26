@@ -25,7 +25,7 @@ interface ApiErrorResponse {
 /**
  * Endpoints que não devem mostrar toast de erro (tratados localmente)
  */
-const SILENT_ENDPOINTS = ['/users/login'];
+const SILENT_ENDPOINTS = ['/users/login', '/users/refresh', '/users/logout', '/users/forgot-password', '/users/reset-password'];
 
 /**
  * Interceptor funcional para capturar erros HTTP globalmente

@@ -7,13 +7,14 @@ import { provideToastr } from 'ngx-toastr';
 import { routes } from './app.routes';
 import { errorInterceptor } from './interceptors/error.interceptor';
 import { authInterceptor } from './interceptors/auth.interceptor';
+import { tokenRefreshInterceptor } from './interceptors/token-refresh.interceptor';
 
 export const appConfig: ApplicationConfig = {
     providers: [
         provideZoneChangeDetection({ eventCoalescing: true }),
         provideRouter(routes),
         provideHttpClient(
-            withInterceptors([authInterceptor, errorInterceptor])
+            withInterceptors([authInterceptor, tokenRefreshInterceptor, errorInterceptor])
         ),
         provideAnimations(),
         provideToastr({

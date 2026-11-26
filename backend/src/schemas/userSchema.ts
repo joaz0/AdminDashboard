@@ -43,8 +43,48 @@ export const loginSchema = z.object({
 });
 
 /**
+ * Schema de refresh token
+ */
+export const refreshTokenSchema = z.object({
+    refreshToken: z.string().min(1, 'Refresh token é obrigatório'),
+});
+
+/**
+ * Schema de logout
+ */
+export const logoutSchema = z.object({
+    refreshToken: z.string().optional(),
+});
+
+/**
+ * Schema de esqueci a senha (solicita reset)
+ */
+export const forgotPasswordSchema = z.object({
+    email: z.string().email('Email inválido'),
+});
+
+/**
+ * Schema de reset de senha
+ */
+export const resetPasswordSchema = z.object({
+    token: z.string().min(1, 'Token é obrigatório'),
+    password: z
+        .string({ required_error: 'Nova senha é obrigatória' })
+        .min(6, 'Senha deve ter pelo menos 6 caracteres')
+        .max(50, 'Senha deve ter no máximo 50 caracteres'),
+    confirmPassword: z.string().min(1, 'Confirmação de senha é obrigatória'),
+}).refine((data) => data.password === data.confirmPassword, {
+    message: 'Senhas não conferem',
+    path: ['confirmPassword'],
+});
+
+/**
  * Tipos inferidos
  */
 export type CreateUserInput = z.infer<typeof createUserSchema>;
 export type UpdateUserInput = z.infer<typeof updateUserSchema>;
 export type LoginInput = z.infer<typeof loginSchema>;
+export type RefreshTokenInput = z.infer<typeof refreshTokenSchema>;
+export type LogoutInput = z.infer<typeof logoutSchema>;
+export type ForgotPasswordInput = z.infer<typeof forgotPasswordSchema>;
+export type ResetPasswordInput = z.infer<typeof resetPasswordSchema>;

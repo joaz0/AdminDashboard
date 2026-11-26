@@ -1,14 +1,14 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
 import { ToastService } from '../../services/toast.service';
 
 @Component({
     selector: 'app-login',
     standalone: true,
-    imports: [CommonModule, ReactiveFormsModule],
+    imports: [CommonModule, ReactiveFormsModule, RouterLink],
     template: `
         <div class="login-page">
             <div class="login-container animate-in">
@@ -95,7 +95,7 @@ import { ToastService } from '../../services/toast.service';
                             <span class="checkmark"></span>
                             <span>Lembrar-me</span>
                         </label>
-                        <a href="#" class="forgot-password">Esqueci a senha</a>
+                        <a routerLink="/forgot-password" class="forgot-password">Esqueci a senha</a>
                     </div>
 
                     @if (loginError) {

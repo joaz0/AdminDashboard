@@ -6,17 +6,33 @@ import {
     updateUser,
     deleteUser,
     login,
+    refreshToken,
+    logout,
+    forgotPassword,
+    resetPassword,
 } from '../controllers/userController';
 import { validateRequest } from '../middlewares/validateRequest';
 import { authMiddleware, requireRole } from '../middlewares/auth';
-import { createUserSchema, updateUserSchema, loginSchema } from '../schemas/userSchema';
+import { createUserSchema, updateUserSchema, loginSchema, refreshTokenSchema, logoutSchema, forgotPasswordSchema, resetPasswordSchema } from '../schemas/userSchema';
 
 const router = Router();
 
 // POST /api/users/login - Login (público)
 router.post('/login', validateRequest(loginSchema), login);
 
-// Todas as rotas abaixo requerem autenticação
+// POST /api/users/refresh - Refresh token (público, mas valida refresh token)
+router.post('/refresh', validateRequest(refreshTokenSchema), refreshToken);
+
+// POST /api/users/logout - Logout (público, mas valida refresh token se enviado)
+router.post('/logout', validateRequest(logoutSchema), logout);
+
+// POST /api/users/forgot-password - Solicita reset de senha (público)
+router.post('/forgot-password', validateRequest(forgotPasswordSchema), forgotPassword);
+
+// POST /api/users/reset-password - Reseta senha com token (público)
+router.post('/reset-password', validateRequest(resetPasswordSchema), resetPassword);
+
+// Todas as rotas abaixo requerem autenticação (access token)
 router.use(authMiddleware);
 
 // GET /api/users - Lista todos (admin, manager)
