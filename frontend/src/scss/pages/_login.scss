@@ -7,8 +7,8 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: var(--spacing-lg);
-    background: var(--color-bg-primary);
+    padding: $spacing-lg;
+    background: var(--bg-primary);
     position: relative;
     overflow: hidden;
 }
@@ -32,7 +32,7 @@
         height: 400px;
         top: -100px;
         right: -100px;
-        background: var(--color-primary);
+        background: var(--primary);
         animation-delay: 0s;
     }
 
@@ -41,7 +41,7 @@
         height: 300px;
         bottom: 10%;
         left: -50px;
-        background: var(--color-secondary);
+        background: var(--secondary);
         animation-delay: -7s;
     }
 
@@ -50,7 +50,7 @@
         height: 200px;
         top: 30%;
         left: 10%;
-        background: var(--color-accent);
+        background: var(--accent);
         animation-delay: -14s;
     }
 }
@@ -76,12 +76,12 @@
     z-index: 1;
     width: 100%;
     max-width: 420px;
-    background: var(--color-bg-elevated);
+    background: var(--surface);
     border-radius: var(--radius-xl);
     box-shadow: var(--shadow-xl);
-    border: 1px solid var(--color-border-light);
-    padding: var(--spacing-2xl);
-    animation: slideUp 0.5s ease-out;
+    border: 1px solid var(--gray-200);
+    padding: $spacing-xl;
+    animation: slideUp 0.5s var(--ease-smooth);
 }
 
 @keyframes slideUp {
@@ -98,13 +98,13 @@
 // Header
 .login-header {
     text-align: center;
-    margin-bottom: var(--spacing-xl);
+    margin-bottom: $spacing-xl;
 
     .logo {
         display: inline-flex;
         align-items: center;
-        gap: var(--spacing-sm);
-        margin-bottom: var(--spacing-md);
+        gap: $spacing-sm;
+        margin-bottom: $spacing-md;
 
         .icon-filled {
             font-size: 2.5rem;
@@ -120,16 +120,16 @@
             line-height: 1;
 
             .logo-name {
-                font-family: var(--font-heading);
+                font-family: $font-family-heading;
                 font-size: 1.5rem;
                 font-weight: 700;
-                color: var(--color-text-primary);
+                color: var(--dark);
             }
 
             .logo-sub {
                 font-size: 0.75rem;
                 font-weight: 500;
-                color: var(--color-primary);
+                color: var(--primary);
                 text-transform: uppercase;
                 letter-spacing: 0.05em;
             }
@@ -137,15 +137,15 @@
     }
 
     h1 {
-        font-family: var(--font-heading);
+        font-family: $font-family-heading;
         font-size: 1.5rem;
         font-weight: 600;
-        color: var(--color-text-primary);
-        margin: 0 0 var(--spacing-xs);
+        color: var(--dark);
+        margin: 0 0 $spacing-xs;
     }
 
     .text-muted {
-        color: var(--color-text-muted);
+        color: var(--gray-500);
         font-size: 0.9375rem;
         margin: 0;
     }
@@ -155,60 +155,60 @@
 .login-form {
     display: flex;
     flex-direction: column;
-    gap: var(--spacing-lg);
+    gap: $spacing-lg;
 }
 
 .form-group {
     display: flex;
     flex-direction: column;
-    gap: var(--spacing-xs);
+    gap: $spacing-xs;
 }
 
 .form-label {
     display: flex;
     align-items: center;
-    gap: var(--spacing-xs);
+    gap: $spacing-xs;
     font-size: 0.8125rem;
     font-weight: 500;
-    color: var(--color-text-secondary);
+    color: var(--gray-700);
 
     .material-symbols-rounded {
         font-size: 1rem;
-        color: var(--color-text-muted);
+        color: var(--gray-500);
     }
 }
 
 .form-input {
     width: 100%;
-    padding: var(--spacing-md) var(--spacing-lg);
+    padding: $spacing-md $spacing-lg;
     font-size: 0.9375rem;
     font-family: inherit;
-    color: var(--color-text-primary);
-    background: var(--color-bg-input);
-    border: 1px solid var(--color-border);
+    color: var(--dark);
+    background: var(--gray-100);
+    border: 1px solid var(--gray-300);
     border-radius: var(--radius-md);
     transition: var(--transition-fast);
 
     &::placeholder {
-        color: var(--color-text-muted);
+        color: var(--gray-500);
     }
 
     &:hover {
-        border-color: var(--color-border-hover);
+        border-color: var(--gray-400);
     }
 
     &:focus {
         outline: none;
-        border-color: var(--color-primary);
-        box-shadow: 0 0 0 3px var(--color-primary-light);
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px var(--primary-light);
     }
 
     &.error {
-        border-color: var(--color-error);
-        background: var(--color-error-light);
+        border-color: var(--danger);
+        background: var(--danger-light);
 
         &:focus {
-            box-shadow: 0 0 0 3px var(--color-error-light);
+            box-shadow: 0 0 0 3px var(--danger-light);
         }
     }
 }
@@ -225,7 +225,7 @@
 
 .password-toggle {
     position: absolute;
-    right: var(--spacing-md);
+    right: $spacing-md;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -234,7 +234,7 @@
     background: transparent;
     border: none;
     border-radius: var(--radius-sm);
-    color: var(--color-text-muted);
+    color: var(--gray-500);
     cursor: pointer;
     transition: var(--transition-fast);
 
@@ -243,8 +243,8 @@
     }
 
     &:hover {
-        background: var(--color-bg-hover);
-        color: var(--color-text-secondary);
+        background: var(--surface-hover);
+        color: var(--gray-700);
     }
 }
 
@@ -253,7 +253,7 @@
     flex-direction: column;
     gap: 2px;
     font-size: 0.75rem;
-    color: var(--color-error);
+    color: var(--danger);
 
     span {
         display: flex;
@@ -281,9 +281,9 @@
 .checkbox-wrapper {
     display: flex;
     align-items: center;
-    gap: var(--spacing-sm);
+    gap: $spacing-sm;
     cursor: pointer;
-    color: var(--color-text-secondary);
+    color: var(--gray-700);
 
     input {
         position: absolute;
@@ -295,9 +295,9 @@
     .checkmark {
         width: 18px;
         height: 18px;
-        border: 2px solid var(--color-border);
+        border: 2px solid var(--gray-300);
         border-radius: var(--radius-sm);
-        background: var(--color-bg-input);
+        background: var(--gray-100);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -316,8 +316,8 @@
     }
 
     input:checked + .checkmark {
-        background: var(--color-primary);
-        border-color: var(--color-primary);
+        background: var(--primary);
+        border-color: var(--primary);
 
         &::after {
             transform: rotate(45deg) scale(1);
@@ -325,12 +325,12 @@
     }
 
     &:hover .checkmark {
-        border-color: var(--color-primary);
+        border-color: var(--primary);
     }
 }
 
 .forgot-password {
-    color: var(--color-primary);
+    color: var(--primary);
     text-decoration: none;
     font-weight: 500;
     transition: var(--transition-fast);
@@ -344,8 +344,8 @@
 .alert {
     display: flex;
     align-items: center;
-    gap: var(--spacing-sm);
-    padding: var(--spacing-md);
+    gap: $spacing-sm;
+    padding: $spacing-md;
     border-radius: var(--radius-md);
     font-size: 0.875rem;
 
@@ -356,9 +356,9 @@
 }
 
 .alert-error {
-    background: var(--color-error-light);
-    color: var(--color-error);
-    border: 1px solid var(--color-error-border);
+    background: var(--danger-light);
+    color: var(--danger);
+    border: 1px solid var(--danger);
 }
 
 // Button
@@ -366,8 +366,8 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: var(--spacing-sm);
-    padding: var(--spacing-md) var(--spacing-xl);
+    gap: $spacing-sm;
+    padding: $spacing-md $spacing-xl;
     font-size: 0.9375rem;
     font-weight: 600;
     font-family: inherit;
@@ -407,7 +407,7 @@
 }
 
 .btn-lg {
-    padding: var(--spacing-lg) var(--spacing-xl);
+    padding: $spacing-lg $spacing-xl;
     font-size: 1rem;
 }
 
@@ -428,43 +428,43 @@
 
 // Demo credentials
 .demo-credentials {
-    margin-top: var(--spacing-xl);
-    padding-top: var(--spacing-lg);
-    border-top: 1px solid var(--color-border-light);
+    margin-top: $spacing-xl;
+    padding-top: $spacing-lg;
+    border-top: 1px solid var(--gray-200);
 
     .demo-title {
         font-size: 0.75rem;
         font-weight: 600;
         text-transform: uppercase;
         letter-spacing: 0.05em;
-        color: var(--color-text-muted);
-        margin: 0 0 var(--spacing-md);
+        color: var(--gray-500);
+        margin: 0 0 $spacing-md;
         text-align: center;
     }
 
     .demo-user {
         display: flex;
         align-items: center;
-        gap: var(--spacing-sm);
-        padding: var(--spacing-sm) var(--spacing-md);
-        margin-bottom: var(--spacing-sm);
-        background: var(--color-bg-input);
-        border: 1px solid var(--color-border);
+        gap: $spacing-sm;
+        padding: $spacing-sm $spacing-md;
+        margin-bottom: $spacing-sm;
+        background: var(--gray-100);
+        border: 1px solid var(--gray-300);
         border-radius: var(--radius-md);
         font-size: 0.8125rem;
-        color: var(--color-text-secondary);
+        color: var(--gray-700);
         cursor: pointer;
         transition: var(--transition-fast);
 
         .material-symbols-rounded {
             font-size: 1.125rem;
-            color: var(--color-primary);
+            color: var(--primary);
         }
 
         &:hover {
-            background: var(--color-bg-hover);
-            border-color: var(--color-primary);
-            color: var(--color-text-primary);
+            background: var(--surface-hover);
+            border-color: var(--primary);
+            color: var(--dark);
         }
 
         &:last-child {
@@ -475,12 +475,12 @@
 
 // Footer
 .login-footer {
-    margin-top: var(--spacing-xl);
+    margin-top: $spacing-xl;
     text-align: center;
 
     p {
         font-size: 0.75rem;
-        color: var(--color-text-muted);
+        color: var(--gray-500);
         margin: 0;
     }
 }
@@ -488,19 +488,19 @@
 // Responsive
 @media (max-width: 480px) {
     .login-page {
-        padding: var(--spacing-md);
+        padding: $spacing-md;
         align-items: flex-start;
         min-height: 100vh;
     }
 
     .login-container {
-        padding: var(--spacing-xl);
+        padding: $spacing-xl;
         border-radius: var(--radius-lg);
     }
 
     .form-options {
         flex-direction: column;
         align-items: flex-start;
-        gap: var(--spacing-sm);
+        gap: $spacing-sm;
     }
 }
