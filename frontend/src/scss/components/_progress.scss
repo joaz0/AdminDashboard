@@ -1,0 +1,125 @@
+// ============================================
+// Progress — Barras de progresso e indicadores
+// ============================================
+
+@use '../abstracts/variables' as *;
+
+// ── Barra de progresso ──
+.progress {
+    width: 100%;
+    height: 8px;
+    background: var(--gray-100);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+    position: relative;
+}
+
+.progress-bar {
+    height: 100%;
+    border-radius: var(--radius-full);
+    background: var(--gradient-primary);
+    box-shadow: var(--shadow-glow);
+    transition: width 0.6s var(--ease-out-expo);
+    position: relative;
+    overflow: hidden;
+
+    &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+            90deg,
+            transparent 0%,
+            rgba(255, 255, 255, 0.3) 50%,
+            transparent 100%
+        );
+        background-size: 200% 100%;
+        animation: progressShimmer 1.2s infinite;
+    }
+}
+
+.progress-sm {
+    height: 6px;
+}
+
+.progress-lg {
+    height: 12px;
+}
+
+// ── Variantes de cor ──
+.progress-bar.success { background: var(--gradient-success); box-shadow: 0 0 12px rgba(34, 197, 94, 0.35); }
+.progress-bar.danger { background: linear-gradient(135deg, #ef4444, #dc2626); box-shadow: 0 0 12px rgba(239, 68, 68, 0.35); }
+.progress-bar.warning { background: linear-gradient(135deg, #f59e0b, #d97706); box-shadow: 0 0 12px rgba(245, 158, 11, 0.35); }
+.progress-bar.info { background: linear-gradient(135deg, #0ea5e9, #0284c7); box-shadow: 0 0 12px rgba(14, 165, 233, 0.35); }
+
+// ── Progress com label ──
+.progress-with-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: $spacing-sm;
+    margin-bottom: $spacing-sm;
+}
+
+.progress-label {
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+    color: var(--dark);
+}
+
+.progress-value {
+    font-size: $font-size-sm;
+    color: var(--gray-500);
+    font-variant-numeric: tabular-nums;
+}
+
+// ── Animação shimmer da barra ──
+@keyframes progressShimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+// ── Circle progress (indicador circular simples) ──
+.progress-circle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    width: 56px;
+    height: 56px;
+    border-radius: var(--radius-full);
+    background: var(--gray-100);
+    font-size: $font-size-xs;
+    font-weight: $font-weight-bold;
+    color: var(--dark);
+}
+
+.progress-circle svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.progress-circle circle {
+    fill: none;
+    stroke: var(--gray-200);
+    stroke-width: 8;
+    stroke-linecap: round;
+}
+
+.progress-circle circle.progress-ring {
+    stroke: var(--primary);
+    stroke-dasharray: 283;
+    stroke-dashoffset: 283;
+    transition: stroke-dashoffset 0.6s var(--ease-out-expo);
+    stroke-linecap: round;
+    filter: drop-shadow(0 0 6px rgba(99, 102, 241, 0.4));
+}
+
+.progress-circle .progress-text {
+    position: absolute;
+    font-size: 0.6875rem;
+    font-weight: $font-weight-semibold;
+    color: var(--primary);
+    white-space: nowrap;
+}

@@ -129,6 +129,58 @@
     margin: 0 $spacing-sm;
 }
 
+// ── Theme Toggle ──
+.theme-toggle {
+    @include flex-center;
+    width: 40px;
+    height: 40px;
+    border: none;
+    background: transparent;
+    color: var(--gray-500);
+    cursor: pointer;
+    border-radius: var(--radius-full);
+    transition: all var(--transition);
+    position: relative;
+    overflow: hidden;
+
+    &:hover {
+        background: var(--gray-100);
+        color: var(--primary);
+    }
+
+    &:active {
+        transform: scale(0.92);
+    }
+
+    [data-theme="dark"] & {
+        color: var(--primary-light);
+    }
+
+    .material-symbols-rounded {
+        font-size: 1.3rem;
+    }
+
+    // Ícone de lua/sol alternado via JS (data-icon)
+    &.icon-sun .material-symbols-rounded {
+        color: var(--warning);
+    }
+
+    &.icon-moon .material-symbols-rounded {
+        color: var(--gray-500);
+    }
+
+    [data-theme="dark"] &.icon-moon .material-symbols-rounded {
+        color: var(--primary-light);
+    }
+}
+
+// ── Responsive theme toggle ──
+@include respond-to('xl') {
+    .theme-toggle {
+        margin-left: $spacing-xs;
+    }
+}
+
 .header-profile {
     display: flex;
     align-items: center;

@@ -1,0 +1,98 @@
+// ============================================
+// Pagination — Paginação de listas e tabelas
+// ============================================
+
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: $spacing-xs;
+    margin-top: $spacing-lg;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.pagination-controls {
+    display: flex;
+    align-items: center;
+    gap: $spacing-xs;
+}
+
+.pagination-info {
+    font-size: $font-size-sm;
+    color: var(--gray-500);
+    font-weight: $font-weight-medium;
+    white-space: nowrap;
+}
+
+.pagination-page {
+    @include flex-center;
+    width: 36px;
+    height: 36px;
+    border: 1.5px solid var(--gray-200);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--gray-600);
+    font-size: $font-size-sm;
+    font-weight: $font-weight-medium;
+    cursor: pointer;
+    transition: all var(--transition);
+
+    &:hover {
+        border-color: var(--gray-300);
+        color: var(--dark);
+        background: var(--gray-50);
+    }
+
+    &.active {
+        background: var(--gradient-primary);
+        border-color: var(--primary);
+        color: white;
+        box-shadow: var(--shadow), 0 4px 12px rgba(99, 102, 241, 0.25);
+    }
+
+    &.disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+        pointer-events: none;
+    }
+
+    &:focus-visible {
+        @include focus-ring;
+    }
+}
+
+// ── Compact pagination (mini) ──
+.pagination-compact {
+    gap: $spacing-xs;
+
+    .pagination-page {
+        width: 32px;
+        height: 32px;
+        font-size: $font-size-xs;
+        border-width: 1px;
+    }
+}
+
+// ── Responsive ──
+@include respond-to('sm') {
+    .pagination {
+        flex-direction: column;
+        gap: $spacing-md;
+        align-items: stretch;
+
+        .pagination-controls {
+            width: 100%;
+            justify-content: center;
+        }
+
+        .pagination-info {
+            text-align: center;
+            order: -1;
+        }
+    }
+}

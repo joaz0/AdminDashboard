@@ -84,6 +84,9 @@ import { ToastService } from './services/toast.service';
             </div>
           </div>
           <div class="header-right">
+            <button class="header-icon-btn theme-toggle" [class.icon-sun]="!darkTheme" [class.icon-moon]="darkTheme" title="Alternar tema" (click)="toggleTheme()">
+              <span class="material-symbols-rounded">{{ darkTheme ? 'dark_mode' : 'light_mode' }}</span>
+            </button>
             <button class="header-icon-btn" title="Notificações">
               <span class="material-symbols-rounded">notifications</span>
               <span class="notification-dot"></span>
@@ -112,6 +115,7 @@ export class AppComponent {
   title = 'Admin Dashboard';
   sidebarCollapsed = false;
   mobileOpen = false;
+  darkTheme = false;
 
   private authService = inject(AuthService);
   private toast = inject(ToastService);
@@ -123,6 +127,28 @@ export class AppComponent {
     this.authService.currentUser$.subscribe((user) => {
       this.currentUser = user;
     });
+    this.initTheme();
+  }
+
+  // ── Theme persistence ──
+  private initTheme(): void {
+    const saved = localStorage.getItem('admin-dashboard-theme');
+    const wantsDark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    this.setDarkTheme(wantsDark);
+  }
+
+  toggleTheme(): void {
+    this.setDarkTheme(!this.darkTheme);
+    localStorage.setItem('admin-dashboard-theme', this.darkTheme ? 'dark' : 'light');
+  }
+
+  private setDarkTheme(active: boolean): void {
+    this.darkTheme = active;
+    if (active) {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+    }
   }
 
   toggleSidebar(): void {

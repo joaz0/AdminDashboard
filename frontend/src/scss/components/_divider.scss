@@ -1,0 +1,66 @@
+// ============================================
+// Divider — Divisores visuais e de seção
+// ============================================
+
+@use '../abstracts/variables' as *;
+
+// ── Divisor simples ──
+.divider {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    margin: $spacing-lg 0;
+    color: var(--gray-400);
+    font-size: $font-size-xs;
+    font-weight: $font-weight-medium;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+}
+
+.divider-line {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-grow: 1;
+    border-bottom: 1px solid var(--gray-200);
+    opacity: 0.6;
+}
+
+.divider span {
+    padding: 0 $spacing-md;
+}
+
+// ── Divisor com ícone ──
+.divider-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-full);
+    background: var(--gray-100);
+    color: var(--gray-500);
+    font-size: 1rem;
+    margin: 0 $spacing-sm;
+}
+
+// ── Divisor vertical ──
+.divider-vertical {
+    display: inline-block;
+    width: 1px;
+    height: 1.5rem;
+    background: var(--gray-200);
+    margin: 0 $spacing-md;
+    align-self: center;
+}
+
+// ── Divisor gradiente ──
+.divider-gradient {
+    display: block;
+    height: 1px;
+    margin: $spacing-lg 0;
+    border: none;
+    background: linear-gradient(90deg, transparent, var(--primary), transparent);
+    opacity: 0.4;
+}

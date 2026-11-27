@@ -28,6 +28,12 @@
 @use 'components/empty-state';
 @use 'components/filter-bar';
 @use 'components/toasts';
+@use 'components/pagination';
+@use 'components/breadcrumb';
+@use 'components/tooltip';
+@use 'components/progress';
+@use 'components/alert';
+@use 'components/divider';
 
 // 4. Layout — Estrutura do app shell
 @use 'layout/app-shell';

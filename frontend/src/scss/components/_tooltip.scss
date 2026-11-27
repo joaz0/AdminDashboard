@@ -1,0 +1,98 @@
+// ============================================
+// Tooltip — Tooltips acessíveis (data-tooltip)
+// ============================================
+
+@use '../abstracts/variables' as *;
+
+// Tooltip acionado por atributo data-tooltip no elemento host
+[tooltip],
+[data-tooltip] {
+    position: relative;
+    cursor: default;
+}
+
+[tooltip]::after,
+[data-tooltip]::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 0.45rem 0.8rem;
+    border-radius: var(--radius);
+    background: var(--dark-soft);
+    color: white;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-medium;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--transition-fast), transform var(--transition-fast);
+    z-index: 9999;
+    box-shadow: var(--shadow-lg);
+}
+
+[tooltip]::before,
+[data-tooltip]::before {
+    content: '';
+    position: absolute;
+    bottom: calc(100% + 4px);
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 6px;
+    border-style: solid;
+    border-color: var(--dark-soft) transparent transparent transparent;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--transition-fast);
+    z-index: 9999;
+}
+
+[tooltip]:hover::after,
+[data-tooltip]:hover::after,
+[tooltip]:focus::after,
+[data-tooltip]:focus::after,
+[tooltip]:hover::before,
+[data-tooltip]:hover::before,
+[tooltip]:focus::before,
+[data-tooltip]:focus::before {
+    opacity: 1;
+}
+
+// Tooltip invertido (claro sobre escuro)
+[data-tooltip="dark"]::after,
+[data-tooltip="dark"]::before {
+    background: var(--surface);
+    color: var(--dark);
+}
+
+[data-tooltip="dark"]::before {
+    border-color: var(--surface) transparent transparent transparent;
+}
+
+// Tooltip posições
+[data-tooltip-position="top"]::after,
+[data-tooltip-position="top"]::before {
+    bottom: calc(100% + 8px);
+    top: auto;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+[data-tooltip-position="top"]::before {
+    bottom: calc(100% + 4px);
+    border-color: var(--dark-soft) transparent transparent transparent;
+}
+
+[data-tooltip-position="bottom"]::after,
+[data-tooltip-position="bottom"]::before {
+    top: calc(100% + 8px);
+    bottom: auto;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+[data-tooltip-position="bottom"]::before {
+    top: calc(100% + 4px);
+    border-color: transparent transparent var(--dark-soft) transparent;
+}

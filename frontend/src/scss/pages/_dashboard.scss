@@ -108,6 +108,10 @@
     margin-bottom: 1.75rem;
 
     @include respond-to('2xl') {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    @include respond-to('xl') {
         grid-template-columns: repeat(2, 1fr);
     }
 
@@ -197,14 +201,135 @@
     font-size: $font-size-md;
 }
 
+// ── Stat Card: Sparkline (mini gráfico de tendência) ──
+.stat-sparkline {
+    position: absolute;
+    right: 1.25rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 70px;
+    height: 32px;
+    flex-shrink: 0;
+    opacity: 0.6;
+    transition: opacity var(--transition);
+}
+
+.stat-card:hover .stat-sparkline {
+    opacity: 1;
+}
+
+.sparkline {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.sparkline path {
+    fill: none;
+    stroke: white;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0.9;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.2));
+}
+
+.sparkline-area {
+    fill: white;
+    opacity: 0.15;
+}
+
+// ── Stat Card: Barra de meta/goal ──
+.stat-goal {
+    margin-top: 0.625rem;
+    width: 100%;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+    position: relative;
+}
+
+.stat-goal-bar {
+    height: 100%;
+    border-radius: var(--radius-full);
+    background: rgba(255, 255, 255, 0.5);
+    transition: width 0.8s var(--ease-out-expo);
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-goal-bar::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.4) 50%,
+        transparent 100%
+    );
+    background-size: 200% 100%;
+    animation: progressShimmer 1.2s infinite;
+}
+
+// ── Melhoria: ícone do stat-card com leve flutuação ──
+.stat-icon-wrap {
+    @include icon-wrap(52px);
+    animation: float 6s ease-in-out infinite;
+}
+
+// ── Badge rápida no stat-card ──
+.stat-badge {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.25rem 0.6rem;
+    border-radius: var(--radius-full);
+    background: rgba(0, 0, 0, 0.15);
+    color: white;
+    font-size: 0.625rem;
+    font-weight: $font-weight-bold;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
 // ── Dashboard Grid ──
 .dashboard-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: $spacing-lg;
 
+    @include respond-to('2xl') {
+        grid-template-columns: 2fr 1fr;
+    }
+
     @include respond-to('lg') {
         grid-template-columns: 1fr;
+    }
+}
+
+// ── Welcome Card: micro-interação de brilho ──
+.welcome-card {
+    &:hover {
+        box-shadow: var(--shadow-xl), 0 12px 40px rgba(99, 102, 241, 0.35);
+    }
+
+    .deco-circle {
+        transition: transform var(--transition-spring);
+    }
+
+    &:hover .deco-1 {
+        transform: scale(1.05) rotate(5deg);
+    }
+
+    &:hover .deco-2 {
+        transform: scale(1.05) rotate(-5deg);
     }
 }
 

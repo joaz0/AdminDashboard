@@ -31,6 +31,7 @@
     background: var(--bg-primary);
     background-image: var(--gradient-mesh);
     animation: fadeInUp 0.4s var(--ease-out-expo);
+    transition: padding var(--transition-slow);
 }
 
 // ── Mobile Overlay ──
