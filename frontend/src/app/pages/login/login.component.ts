@@ -125,11 +125,11 @@ import { ToastService } from '../../services/toast.service';
                     <p class="demo-title">Credenciais de demonstração:</p>
                     <div class="demo-user" (click)="fillCredentials('admin@empresa.com', '123456')">
                         <span class="material-symbols-rounded">admin_panel_settings</span>
-                        <span>admin@empresa.com / 123456</span>
+                        <span>admin&#64;empresa.com / 123456</span>
                     </div>
                     <div class="demo-user" (click)="fillCredentials('joao@empresa.com', '123456')">
                         <span class="material-symbols-rounded">person</span>
-                        <span>joao@empresa.com / 123456</span>
+                        <span>joao&#64;empresa.com / 123456</span>
                     </div>
                 </div>
 

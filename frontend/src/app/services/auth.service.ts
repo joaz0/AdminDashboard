@@ -146,7 +146,7 @@ export class AuthService {
      */
     private getAccessToken$(): Observable<string> {
         return this.refreshTokenSubject.pipe(
-            filter((token) => token !== null),
+            filter((token): token is string => token !== null),
             take(1)
         ) as Observable<string>;
     }
