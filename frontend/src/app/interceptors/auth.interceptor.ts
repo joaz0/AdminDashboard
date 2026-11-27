@@ -21,7 +21,7 @@ export const authInterceptor: HttpInterceptorFn = (req: HttpRequest<unknown>, ne
         return next(req);
     }
 
-    const token = authService.getToken();
+    const token = authService.getAccessToken();
 
     if (!token) {
         return next(req);
