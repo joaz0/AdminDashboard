@@ -10,6 +10,27 @@ build/
 out-tsc/
 *.tsbuildinfo
 
+# Backend specific
+backend/dist/
+backend/node_modules/
+backend/coverage/
+backend/.env
+backend/.env.local
+backend/.env.*.local
+backend/.env.production
+backend/.env.development
+backend/.env.test
+
+# Frontend specific
+frontend/dist/
+frontend/node_modules/
+frontend/.env
+frontend/.env.local
+frontend/.env.*.local
+frontend/.env.production
+frontend/.env.development
+frontend/.env.test
+
 # Angular
 .angular/
 .cache/
@@ -61,11 +82,8 @@ docker-compose.override.yml
 # yarn.lock
 # pnpm-lock.yaml
 
-# TypeScript
-*.tsbuildinfo
-
 # Prisma
-prisma/migrations/
+# prisma/migrations/  # Uncomment if you don't want to commit migrations
 
 # Misc
 *.pem
